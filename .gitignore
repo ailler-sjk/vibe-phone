@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# Runtime build output
+.build/
+*.dmg
+
+# Xcode
+ios/VibePhone.xcodeproj/xcuserdata/
+ios/VibePhone.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcuserstate
+DerivedData/
+
+# Local signing settings (copy Local.xcconfig.example)
+ios/Config/Local.xcconfig
+
+# Icon intermediates
+mac-icon/AppIcon.iconset/
