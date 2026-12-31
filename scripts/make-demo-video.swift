@@ -334,6 +334,7 @@ func drawScene5(_ t: Double) {
     drawText("Vibe Phone", CGRect(x: 0, y: 318, width: 1280, height: 60), size: 42, weight: .bold, color: textMain, align: .center, alpha: appear(l, 0.3))
     drawText("开源 · MIT License", CGRect(x: 0, y: 388, width: 1280, height: 30), size: 18, weight: .semibold, color: cream, align: .center, alpha: appear(l, 0.5))
     drawText("欢迎 Star · Issue · Pull Request", CGRect(x: 0, y: 426, width: 1280, height: 28), size: 15, weight: .regular, color: textDim, align: .center, alpha: appear(l, 0.65))
+    drawText("by Ailler", CGRect(x: 0, y: 470, width: 1280, height: 30), size: 17, weight: .semibold, color: cream, align: .center, alpha: appear(l, 0.85))
 }
 
 func render(t: Double, ctx: CGContext, panel: NSImage?, qr: NSImage?) {

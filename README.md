@@ -2,7 +2,7 @@
 
 **Coding Phone** · 用 iPhone 在局域网内远程控制 Mac 的小工具：**语音输入、触控板、快捷圆盘、应用切换**。Mac 端提供原生连接面板与扫码连接，iPhone 端是原生 SwiftUI App，另有基础网页遥控器备用。
 
-> 个人项目开源，未上架 App Store。欢迎 Issue / PR。
+> 作者：**Ailler** · 个人项目开源，未上架 App Store。欢迎 Issue / PR。
 
 ![使用演示](docs/demo.gif)
 
@@ -198,4 +198,4 @@ xcrun devicectl device install app --device <UDID> build/Build/Products/Debug-ip
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) © Ailler

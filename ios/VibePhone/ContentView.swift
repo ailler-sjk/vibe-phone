@@ -983,6 +983,17 @@ struct ContentView: View {
                     }
                 } header: { Text("Mac 状态预览").foregroundStyle(cream.opacity(0.65)) }
                 .listRowBackground(panelColor.opacity(0.6))
+                Section {
+                    HStack(spacing: 6) {
+                        Spacer()
+                        Image(systemName: "person.crop.circle").font(.caption2)
+                        Text("Vibe Phone · Coding Phone · by Ailler").font(.caption)
+                        Spacer()
+                    }
+                    .foregroundStyle(cream.opacity(0.7))
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+                }
             }
             .scrollContentBackground(.hidden)
             .background(pageBackground)

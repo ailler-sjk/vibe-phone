@@ -356,7 +356,7 @@ struct PanelView: View {
                 .shadow(color: Color.black.opacity(0.25), radius: 6, y: 2)
             VStack(alignment: .leading, spacing: 2) {
                 Text("VIBE 服务").font(.system(size: 15, weight: .bold)).foregroundStyle(Color(hex: 0xe8eee9))
-                Text("Mac 端连接面板").font(.system(size: 11)).foregroundStyle(Color(hex: 0x8b9b96))
+                Text("Mac 端连接面板 · by Ailler").font(.system(size: 11)).foregroundStyle(Color(hex: 0x8b9b96))
             }
             Spacer()
             statusPill
