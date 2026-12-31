@@ -1,6 +1,6 @@
 # Vibe Phone
 
-用 iPhone 在局域网内远程控制 Mac 的小工具：**语音输入、触控板、快捷圆盘、应用切换**。Mac 端提供原生连接面板与扫码连接，iPhone 端是原生 SwiftUI App，另有基础网页遥控器备用。
+**Coding Phone** · 用 iPhone 在局域网内远程控制 Mac 的小工具：**语音输入、触控板、快捷圆盘、应用切换**。Mac 端提供原生连接面板与扫码连接，iPhone 端是原生 SwiftUI App，另有基础网页遥控器备用。
 
 > 个人项目开源，未上架 App Store。欢迎 Issue / PR。
 
@@ -8,7 +8,12 @@
 
 > 无声演示（约 18 秒）；也可下载 [MP4 版本](docs/demo.mp4)。
 
-![Mac 端连接面板](docs/screenshots/mac-panel.png)
+<p align="center">
+  <img src="docs/screenshots/mac-panel.png" width="330" alt="Mac 端连接面板">
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/ios-main.png" width="230" alt="iPhone 端主界面">
+</p>
+<p align="center"><sub>左：Mac 端原生连接面板　右：iPhone 端主界面（已连接）</sub></p>
 
 ## 功能特性
 

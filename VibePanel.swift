@@ -348,14 +348,12 @@ struct PanelView: View {
 
     private var header: some View {
         HStack(spacing: 12) {
-            ZStack {
-                Circle()
-                    .fill(RadialGradient(colors: [Color(hex: 0xf3e7c9), Color(hex: 0xd5c49b), Color(hex: 0x8f8060)],
-                                         center: .init(x: 0.34, y: 0.3), startRadius: 2, endRadius: 42))
-                    .frame(width: 42, height: 42)
-                    .shadow(color: Color(hex: 0xcbb98d).opacity(0.25), radius: 10)
-                Circle().fill(Color(hex: 0x10191b)).frame(width: 14, height: 14)
-            }
+            Image(nsImage: NSApp.applicationIconImage)
+                .resizable()
+                .interpolation(.high)
+                .scaledToFit()
+                .frame(width: 50, height: 50)
+                .shadow(color: Color.black.opacity(0.25), radius: 6, y: 2)
             VStack(alignment: .leading, spacing: 2) {
                 Text("VIBE 服务").font(.system(size: 15, weight: .bold)).foregroundStyle(Color(hex: 0xe8eee9))
                 Text("Mac 端连接面板").font(.system(size: 11)).foregroundStyle(Color(hex: 0x8b9b96))

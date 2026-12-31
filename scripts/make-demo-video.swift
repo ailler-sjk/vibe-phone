@@ -100,6 +100,17 @@ func drawLogo(center: CGPoint, radius: CGFloat, alpha: CGFloat = 1) {
     NSBezierPath(ovalIn: innerRect).fill()
 }
 
+let appIcon = NSImage(contentsOf: root.appendingPathComponent("mac-icon/AppIcon-1024.png"))
+
+func drawAppIcon(center: CGPoint, contentSize: CGFloat, alpha: CGFloat = 1) {
+    guard alpha > 0.001, let appIcon else { return }
+    // The 1024 canvas keeps the standard macOS padding; scale so the visible
+    // icon body matches contentSize.
+    let full = contentSize * 1024.0 / 824.0
+    let rect = CGRect(x: center.x - full / 2, y: center.y - full / 2, width: full, height: full)
+    drawImage(appIcon, in: rect, alpha: alpha)
+}
+
 func drawFeatureIcon(_ kind: String, center: CGPoint, alpha: CGFloat) {
     guard alpha > 0.001 else { return }
     switch kind {
@@ -118,7 +129,7 @@ func drawFeatureIcon(_ kind: String, center: CGPoint, alpha: CGFloat) {
         cream.setFill()
         pointer.fill()
     case "voice":
-        drawLogo(center: center, radius: 26, alpha: alpha)
+        drawAppIcon(center: center, contentSize: 64, alpha: alpha)
     default:
         let back = CGRect(x: center.x - 28, y: center.y - 22, width: 38, height: 38)
         rounded(back, 9, fill: nil, stroke: cream.withAlphaComponent(0.55 * alpha), line: 2)
@@ -156,7 +167,7 @@ func drawBackground(_ t: Double, in size: CGSize) {
 func drawScene1(_ t: Double) {
     guard t < 3.2 else { return }
     let a = appear(t, 0.15, 0.7)
-    drawLogo(center: CGPoint(x: 640, y: 228), radius: 62 * (0.9 + 0.1 * a), alpha: a)
+    drawAppIcon(center: CGPoint(x: 640, y: 222), contentSize: 176 * (0.9 + 0.1 * a), alpha: a)
     drawText("Vibe Phone", CGRect(x: 0, y: 322, width: 1280, height: 68), size: 54, weight: .bold, color: textMain, align: .center, alpha: appear(t, 0.45))
     drawText("用 iPhone 控制你的 Mac", CGRect(x: 0, y: 398, width: 1280, height: 36), size: 23, weight: .regular, color: textDim, align: .center, alpha: appear(t, 0.7))
 
@@ -319,7 +330,7 @@ func drawScene5(_ t: Double) {
     let l = t - 15.0
     guard l >= 0 else { return }
     let a = appear(l, 0.1, 0.6)
-    drawLogo(center: CGPoint(x: 640, y: 246), radius: 44 * (0.9 + 0.1 * a), alpha: a)
+    drawAppIcon(center: CGPoint(x: 640, y: 244), contentSize: 124 * (0.9 + 0.1 * a), alpha: a)
     drawText("Vibe Phone", CGRect(x: 0, y: 318, width: 1280, height: 60), size: 42, weight: .bold, color: textMain, align: .center, alpha: appear(l, 0.3))
     drawText("开源 · MIT License", CGRect(x: 0, y: 388, width: 1280, height: 30), size: 18, weight: .semibold, color: cream, align: .center, alpha: appear(l, 0.5))
     drawText("欢迎 Star · Issue · Pull Request", CGRect(x: 0, y: 426, width: 1280, height: 28), size: 15, weight: .regular, color: textDim, align: .center, alpha: appear(l, 0.65))
@@ -338,7 +349,7 @@ func render(t: Double, ctx: CGContext, panel: NSImage?, qr: NSImage?) {
     else if t < 15.0 { drawScene4(t) }
     else { drawScene5(t) }
     if t >= 3.2 {
-        drawLogo(center: CGPoint(x: 46, y: 42), radius: 13, alpha: 0.85)
+        drawAppIcon(center: CGPoint(x: 46, y: 42), contentSize: 30, alpha: 0.9)
         drawText("VIBE PHONE", CGRect(x: 68, y: 28, width: 200, height: 28), size: 13, weight: .bold, color: textDim, alpha: 0.85)
     }
     NSGraphicsContext.restoreGraphicsState()
